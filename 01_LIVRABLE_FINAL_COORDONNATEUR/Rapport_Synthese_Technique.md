@@ -24,13 +24,13 @@ La phase 3 produit `conso_clean.dta`, ainsi que les quatre bases de recettes net
 
 ## Phase 4, consolidation des référentiels et reconstruction des quantités
 
-La phase 4 est le cœur du traitement. Elle poursuit deux objectifs indissociables. D'abord, consolider les référentiels de recettes et de facteurs de conversion dans une structure unifiée. Ensuite, reconstruire la quantité effectivement ingérée de chaque ingrédient à partir de ces référentiels.
+La phase 4 est le cœur du traitement. Elle poursuit deux objectifs indissociables. D'abord, consolider les référentiels de recettes et de facteurs de conversion. Ensuite, reconstruire la quantité effectivement ingérée de chaque ingrédient à partir des recettes.
 
 Le problème de fond est le suivant. Dans la base de consommation, la quantité déclarée par ingrédient est souvent approximative, en particulier pour les ingrédients intégrés dans un plat cuisiné. L'enquêté déclare plus facilement avoir mangé 200 g de riz au poisson que d'énumérer 45 g de riz, 30 g de poisson, 15 g d'huile et 10 g d'oignon. La base de recettes ménage (BF et BI) contient, pour chaque ménage et chaque plat, la décomposition effective en ingrédients avec leurs pourcentages massiques. Appliquer cette recette à la quantité totale de plat déclarée reconstitue des quantités ingrédient cohérentes au niveau du ménage.
 
 La jointure suit une hiérarchie explicite. Chaque ligne de consommation tente d'abord une correspondance avec la recette BF du ménage, sur la clé `(Interview__key × Code_Plat × Code_Ingredient)`. Si la recette BF n'existe pas, la jointure bascule sur BI. Si BI échoue, on passe à la recette standard nationale RST, puis à la recette moyenne RM. Les lignes qui échouent à toutes ces étapes sont marquées `NON_APPARIE` et conservent leur quantité déclarée. Ce mécanisme en cascade garantit qu'on utilise toujours l'information la plus locale possible, tout en offrant un filet de sécurité pour les plats atypiques. Au total, 99,85 % des 66 784 lignes trouvent une correspondance via une recette ménage, ce qui confirme la qualité de la collecte sur le volet recettes.
 
-La consolidation des facteurs de conversion occupe le second script de la phase. Les facteurs sont initialement dispersés dans plusieurs classeurs Excel (aliments usuels, plats recettes, pains et sandwichs, aliments industriels emballés). Le script `02_consolidation_referentiel.do` charge chaque source, harmonise les colonnes, déduplique sur la clé `(CODE_ALIMENT × UNITE)` et produit un référentiel unique `Base_Facteurs_Definitifs.dta`. Ce référentiel est ensuite utilisé pour convertir les unités de mesure non métriques (cuillères, louches, morceaux) en grammes.
+Le second script de la phase, `02_consolidation_referentiel.do`, construit un référentiel des facteurs de conversion à partir des deux feuilles du classeur `Base_Fac_Aliment_VF.xlsx`. Il harmonise les colonnes, traite les doublons sur la clé ingrédient, unité et taille, et produit `Base_Facteurs_Master.dta`. Ce référentiel est préparé pour un usage futur. La reconstruction des quantités ne l'applique pas, car les recettes ménage fournissent déjà des poids en grammes.
 
 La sortie principale est `Base_Conso_Apuree_P4.dta`, qui contient une ligne par ingrédient par rappel, avec la quantité reconstruite `Quantite_Ingredient_g`, la source de la recette utilisée (`Source_Recette`), et toutes les variables d'origine préservées.
 
@@ -80,7 +80,7 @@ Le périmètre des audits SE14 et SE22 n'est pas couvert par ce pipeline. Ces se
 
 ## Fichiers livrés
 
-À la racine du livrable final se trouvent ce rapport et le document d'écarts. Le dossier `Donnees/` contient la base d'analyse finale `Base_Analyse_Anemie_Finale.dta` (1 682 rappels, 32 variables). Le dossier `Methodologie/` regroupe les quatre fiches détaillées par phase (4, 5, 6, 7). Le dossier `Dictionnaires_Referentiels/` livre les deux référentiels unifiés produits en phase 4, ingrédients et recettes, utiles pour toute ré-analyse ou extension future.
+À la racine du livrable final se trouvent ce rapport et le document d'écarts. Le dossier `Methodologie/` regroupe les quatre fiches détaillées par phase (4, 5, 6, 7). La base d'analyse finale `Base_Analyse_Anemie_Finale.dta` (1 682 rappels, 32 variables) et les référentiels unifiés sont remis au coordonnateur et ne sont pas publiés dans le dépôt.
 
 Les livrables intermédiaires (bases de phase 4 à 6) sont stockés dans `traitement/LIVRABLES_INTERMEDIAIRES/`. Ils ne sont pas nécessaires à l'analyse finale mais permettent un audit indépendant de chaque étape ou une reprise partielle du pipeline sur une phase donnée.
 

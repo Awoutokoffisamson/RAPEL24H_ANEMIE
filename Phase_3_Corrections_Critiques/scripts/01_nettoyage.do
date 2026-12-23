@@ -13,6 +13,8 @@ global raw_BI    "${PROJET_DIR}/00_raw_data/Base_CONSOMMATION_RECETTES_BI.dta"
 global raw_RST   "${PROJET_DIR}/00_raw_data/Base_Recettes_RST.dta"
 global raw_RM    "${PROJET_DIR}/00_raw_data/BASE_RECETTES_MOYENNES.dta"
 global out_p3    "${PROJET_DIR}/Phase_3_Corrections_Critiques/sorties/data_cleaned"
+cap mkdir "${PROJET_DIR}/Phase_3_Corrections_Critiques/sorties"
+cap mkdir "${out_p3}"
 
 * Programme local : convertit une liste de variables en string si necessaire
 cap program drop tostr_keys

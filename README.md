@@ -45,7 +45,7 @@ Pour des raisons de confidentialité des données individuelles, les cinq bases 
 | `Base_Recettes_RST.dta` | Recettes standard nationales (priorité 3) |
 | `BASE_RECETTES_MOYENNES.dta` | Recettes moyennes par groupe (priorité 4, filet de sécurité) |
 
-Les référentiels Excel des facteurs de conversion sont en revanche versionnés dans `Phase_3_Corrections_Critiques/base_de_donnees/Bases_Facteurs conversion/`. Rien à faire de ce côté.
+Les référentiels Excel des facteurs de conversion ne sont pas publiés non plus. Ils sont à placer dans `Phase_3_Corrections_Critiques/base_de_donnees/Bases_Facteurs conversion/`.
 
 Le script `Phase_3_Corrections_Critiques/scripts/00_diagnostic_variables.do` permet de vérifier rapidement que les cinq bases sont bien en place et lisibles par Stata avant de lancer le pipeline complet.
 

@@ -29,7 +29,7 @@ Pour les recettes standards et moyennes, on n'a pas de `Quantite_Grams_Pl` par m
 
 `Base_Conso_Apuree_P4.dta` : 66 784 lignes, soit une ligne par combinaison (individu × plat × ingrédient). Chaque ligne porte la quantité reconstruite `Quantite_Ingredient_g`, la source de recette utilisée, et toutes les variables originales conservées pour traçabilité.
 
-`Base_Facteurs_Master.dta` : table consolidée des facteurs de conversion utilisés, issus de l'apurement en Phase 3.
+`Base_Facteurs_Master.dta` : table consolidée des facteurs de conversion, préparée pour un usage futur et non appliquée à la reconstruction.
 
 ## Chiffres clés de la reconstruction
 
